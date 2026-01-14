@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I LOVE YOU</title>
+
+<style>
+body{
+    background-color: lightpink;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* App container */
+.app{
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+/* Each page */
+.page{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Video */
+video {
+    width: 320px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+/* Text */
+p{
+    margin-top: 15px;
+    color: white;
+    font-size: 18px;
+}
+
+/* Buttons */
+.buttons{
+    margin-top: 15px;
+}
+
+.buttons button{
+    background: white;
+    color: hotpink;
+    border: none;
+    padding: 10px 25px;
+    margin: 0 10px;
+    border-radius: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.buttons button:hover{
+    transform: scale(1.1);
+    background: #ffe6f2;
+}
+
+/* Invisible overlay for first click */
+#overlay{
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: 10;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- Background Music (loads once) -->
+<audio id="bg-music" loop>
+   <source src="Baharon_Mein_Tu_hai_Nazaron_Mein_Tu_Hai_Song_Status_Prem_Ki_Naiyya_Song_Status_48KBPS.mp4" type="audio/mp4">
+</audio>
+
+<!-- First click unlock layer -->
+<div id="overlay"></div>
+
+<div class="app">
+
+    <!-- PAGE 1 -->
+    <div class="page" id="page1">
+        <video autoplay loop muted playsinline>
+            <source src="html 1.mp4" type="video/mp4">
+        </video>
+        <h3 style="color: white;">Do you love me ? 😘</h3>
+        <h6 style="margin-top:5px; color:black; font-size:14px; font-weight:normal;">
+(mai tumse bahut pyar karta hu 🥺🥺)</style=>
+        <div class="buttons">
+            <button onclick="showPage('yes')">YES</button>
+            <button onclick="showPage(2)">NO</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2" style="display:none;">
+        <video autoplay loop muted playsinline>
+            <source src="html 2.mp4" type="video/mp4">
+        </video>
+        <h3 style="color: white;">PLEASE THINK AGAIN! 🥺</h3>
+        <h6 style="margin-top:5px; color:black; font-size:14px; font-weight:normal;">(itni jaldi naa mat bolo naa! please please.....)</h6>
+        <div class="buttons">
+            <button onclick="showPage('yes')">YES</button>
+            <button onclick="showPage(3)">NO</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="page3" style="display:none;">
+        <video autoplay loop muted playsinline>
+            <source src="please emotional.mp4" type="video/mp4">
+        </video>
+        <h3 style="color: white;">EK BAAR AUR SOCH LO PLEASE! 🥲</h3>
+        <h6 style="margin-top:5px; color:black; font-size:14px; font-weight:normal;">(nahi to pachtaaogi please please 😘)</h6>
+        <div class="buttons">
+            <button onclick="showPage('yes')">YES</button>
+            <button onclick="showPage(4)">NO</button>
+        </div>
+    </div>
+
+   <!-- PAGE 4 -->
+<div class="page" id="page4" style="display:none;">
+    
+    <!-- GIF works as normal image -->
+    <img src="Show Gun GIF by GritTV.gif" alt="My GIF" 
+         style="width:320px; border-radius:12px; box-shadow:0 0 20px rgba(255,255,255,0.3);">
+
+    <p style="color: white;">BAHUT HO GAYA MADAM JI 💖</p>
+    <h6 style="margin-top:5px; color:black; font-size:14px; font-weight:normal;">(Ab to maan jaao 😉)</h6>
+
+    <div class="buttons">
+        <button onclick="showPage('yes')">YES</button>
+    </div>
+</div>
+
+
+    <!-- YES PAGE -->
+   <div class="page" id="yesPage" style="display:none;">
+        <video autoplay loop muted playsinline>
+            <source src="mai jaanta tha.mp4" type="video/mp4">
+        </video>
+        <h3 style="color: white;">MAI JAANTA THA TUM MUJHSE PYAR KARTI HO 😍</h3>
+        <h6 style="margin-top:5px; color:black; font-size:14px; font-weight:normal;">(pyar hamesha dil se hota hai jabardasti nahi tum mujhse dil se pyar karti ho)</h6>
+    </div>
+
+</div>
+
+<script>
+const audio = document.getElementById("bg-music");
+const overlay = document.getElementById("overlay");
+
+/* One-time click on first page to start music */
+overlay.addEventListener("click", () => {
+    audio.volume = 0.3;
+    audio.play();
+    overlay.style.display = "none";
+}, { once:true });
+
+/* Page switch function */
+function showPage(page){
+    document.querySelectorAll('.page').forEach(p => p.style.display="none");
+
+    if(page === 'yes'){
+        document.getElementById('yesPage').style.display="flex";
+    } else {
+        document.getElementById('page'+page).style.display="flex";
+    }
+}
+</script>
+
+</body>
+</html>
